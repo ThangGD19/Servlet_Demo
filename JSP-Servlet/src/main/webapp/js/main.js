@@ -68,7 +68,7 @@ function setupProductActionListeners() {
         button.addEventListener('click', function(e) {
             e.preventDefault();
             const productId = this.getAttribute('data-product-id') || 
-                             this.onclick?.toString().match(/\d+/)?.[0];
+                             (this.onclick ? this.onclick.toString().match(/\d+/) : null)?.[0];
             if (productId) {
                 deleteProduct(productId);
             }
@@ -93,7 +93,7 @@ function setupFormValidation() {
         form.addEventListener('submit', function(e) {
             if (!validateForm(this)) {
                 e.preventDefault();
-                showAlert('Vui lòng kiểm tra lại thông tin đã nhập!', 'warning');
+                showAlert('Vui long kiem tra lai thong tin da nhap!');
             } else {
                 showLoading(form.querySelector('[type="submit"]'));
             }
@@ -155,14 +155,14 @@ function initializeProductList() {
  */
 function deleteProduct(productId) {
     if (!productId) {
-        showAlert('ID sản phẩm không hợp lệ!', 'error');
+        showAlert('ID san pham khong hop le!');
         return;
     }
     
     // Show custom confirmation dialog
     showConfirmDialog(
-        'Xác nhận xóa sản phẩm',
-        'Bạn có chắc chắn muốn xóa sản phẩm này? Hành động này không thể hoàn tác!',
+        'Xac nhan xoa san pham',
+        'Ban co chac chan muon xoa san pham nay? Hanh dong nay khong the hoan tac!',
         function() {
             // Create form and submit
             const form = document.createElement('form');
@@ -199,12 +199,12 @@ function showLoading(element) {
     
     if (element) {
         const originalText = element.innerHTML;
-        element.innerHTML = '<span class="loading"></span> Đang xử lý...';
+        element.innerHTML = '<span class="loading"></span> Dang xu ly...';
         element.disabled = true;
         
         // Reset after 10 seconds (fallback)
         setTimeout(() => {
-            if (element && element.innerHTML.includes('Đang xử lý')) {
+            if (element && element.innerHTML.includes('Dang xu ly')) {
                 element.innerHTML = originalText;
                 element.disabled = false;
                 isLoading = false;
@@ -239,7 +239,7 @@ function debounce(func, delay) {
 function addAnimations() {}
 function initializeTooltips() {}
 function validateForm() { return true; }
-function showAlert(msg, type) { alert(msg); }
+function showAlert(msg) { alert(msg); }
 function showConfirmDialog(title, msg, onConfirm) {
     if (confirm(msg)) onConfirm();
 }

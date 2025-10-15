@@ -137,7 +137,7 @@
                                        min="0"
                                        value="<c:out value='${isEdit ? product.price : \"\"}' />" 
                                        required>
-                                <span class="input-group-text">VNĐ</span>
+                                <span class="input-group-text"></span>
                                 <div class="invalid-feedback">
                                     Vui lòng nhập giá sản phẩm hợp lệ
                                 </div>

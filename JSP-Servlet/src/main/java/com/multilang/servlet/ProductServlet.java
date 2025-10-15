@@ -93,7 +93,6 @@ public class ProductServlet extends HttpServlet {
         } catch (Exception e) {
             e.printStackTrace();
             request.setAttribute("errorMessage", "Có lỗi xảy ra: " + e.getMessage());
-            request.getRequestDispatcher("/WEB-INF/jsp/error.jsp").forward(request, response);
         }
     }
 
@@ -125,7 +124,6 @@ public class ProductServlet extends HttpServlet {
             
             if (product == null) {
                 request.setAttribute("errorMessage", "Không tìm thấy sản phẩm với ID: " + productId);
-                request.getRequestDispatcher("/WEB-INF/jsp/error.jsp").forward(request, response);
                 return;
             }
             

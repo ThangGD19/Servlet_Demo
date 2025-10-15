@@ -4,7 +4,6 @@ import com.multilang.model.Product;
 import com.multilang.model.ProductCategory;
 import com.multilang.model.Language;
 import com.multilang.util.DatabaseConnection;
-
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
@@ -277,11 +276,13 @@ public class ProductDAO {
             WHERE ProductID = ?
             """;
         
-        String deleteTranslations = "DELETE FROM ProductTranslation WHERE ProductID = ?";
-        
-        String insertTranslation = """
-            INSERT INTO ProductTranslation (ProductID, LanguageID, ProductName, ProductDescription) 
+        // Upsert translation per language; keep other languages untouched
+        String upsertTranslation = """
+            INSERT INTO ProductTranslation (ProductID, LanguageID, ProductName, ProductDescription)
             VALUES (?, ?, ?, ?)
+            ON DUPLICATE KEY UPDATE
+                ProductName = VALUES(ProductName),
+                ProductDescription = VALUES(ProductDescription)
             """;
 
         try (Connection conn = DatabaseConnection.getConnection()) {
@@ -297,14 +298,8 @@ public class ProductDAO {
                     pstmt1.executeUpdate();
                 }
                 
-                // Delete existing translations
-                try (PreparedStatement pstmt2 = conn.prepareStatement(deleteTranslations)) {
-                    pstmt2.setInt(1, product.getProductId());
-                    pstmt2.executeUpdate();
-                }
-                
-                // Insert new translations
-                try (PreparedStatement pstmt3 = conn.prepareStatement(insertTranslation)) {
+                // Upsert only provided translations; others remain unchanged
+                try (PreparedStatement pstmt3 = conn.prepareStatement(upsertTranslation)) {
                     for (Map.Entry<String, String[]> entry : translations.entrySet()) {
                         String languageId = entry.getKey();
                         String[] values = entry.getValue();

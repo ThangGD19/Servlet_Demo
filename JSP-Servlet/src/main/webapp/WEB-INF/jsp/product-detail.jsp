@@ -1,12 +1,14 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
+<fmt:setLocale value="${sessionScope.appLocale}" />
+<fmt:setBundle basename="i18n.messages" />
 <!DOCTYPE html>
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chi tiết sản phẩm - ${product.productName}</title>
+    <title><fmt:message key="product.detail"/> - ${product.productName}</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <style>
@@ -69,7 +71,7 @@
             <ol class="breadcrumb">
                 <li class="breadcrumb-item">
                     <a href="products?lang=${currentLang}" class="text-decoration-none">
-                        <i class="fas fa-home me-1"></i>Danh sách sản phẩm
+                        <i class="fas fa-home me-1"></i><fmt:message key="backToList"/>
                     </a>
                 </li>
                 <li class="breadcrumb-item active">${product.productName}</li>
@@ -104,7 +106,7 @@
         <!-- Language Selection -->
         <div class="language-tabs">
             <h5 class="mb-3">
-                <i class="fas fa-language me-2"></i>Xem sản phẩm bằng ngôn ngữ khác:
+                <i class="fas fa-language me-2"></i><fmt:message key="viewInOtherLanguage"/>
             </h5>
             <div class="btn-group" role="group">
                 <c:forEach var="lang" items="${languages}">
@@ -122,9 +124,9 @@
             <div class="col-lg-4 col-md-6 mb-4">
                 <div class="price-display">
                     <i class="fas fa-dollar-sign fa-3x mb-3"></i>
-                    <h3 class="fw-bold mb-2">Giá bán</h3>
+                    <h3 class="fw-bold mb-2"><fmt:message key="price"/></h3>
                     <h2 class="fw-bold">
-                        <fmt:formatNumber value="${product.price}" pattern="#,##0.00"/> VNĐ
+                        <fmt:formatNumber value="${product.price}" pattern="#,##0.00"/> <fmt:message key="price.label"/>
                     </h2>
                 </div>
             </div>
@@ -133,7 +135,7 @@
             <div class="col-lg-4 col-md-6 mb-4">
                 <div class="category-info">
                     <i class="fas fa-tags fa-3x mb-3"></i>
-                    <h3 class="fw-bold mb-2">Danh mục</h3>
+                    <h3 class="fw-bold mb-2"><fmt:message key="category"/></h3>
                     <h4 class="mb-2">${product.productCategory.categoryName}</h4>
                     <small>ID: #${product.productCategory.productCategoryId}</small>
                 </div>
@@ -143,14 +145,14 @@
             <div class="col-lg-4 col-md-12 mb-4">
                 <div class="shipping-info ${product.productCategory.canBeShipped ? 'can-ship' : 'no-ship'}">
                     <i class="fas fa-${product.productCategory.canBeShipped ? 'truck' : 'times-circle'} fa-3x mb-3"></i>
-                    <h3 class="fw-bold mb-2">Giao hàng</h3>
+                    <h3 class="fw-bold mb-2"><fmt:message key="shipping"/></h3>
                     <h4>
                         <c:choose>
                             <c:when test="${product.productCategory.canBeShipped}">
-                                <i class="fas fa-check-circle me-2"></i>Có thể giao hàng
+                                <i class="fas fa-check-circle me-2"></i><fmt:message key="shipping.can"/>
                             </c:when>
                             <c:otherwise>
-                                <i class="fas fa-times-circle me-2"></i>Không thể giao hàng
+                                <i class="fas fa-times-circle me-2"></i><fmt:message key="shipping.cannot"/>
                             </c:otherwise>
                         </c:choose>
                     </h4>
@@ -163,17 +165,17 @@
             <div class="col-md-6">
                 <div class="info-card">
                     <h5 class="fw-bold mb-3">
-                        <i class="fas fa-weight-hanging me-2 text-primary"></i>Thông tin trọng lượng
+                        <i class="fas fa-weight-hanging me-2 text-primary"></i><fmt:message key="weight"/>
                     </h5>
                     <div class="d-flex justify-content-between align-items-center">
-                        <span class="text-muted">Trọng lượng sản phẩm:</span>
+                        <span class="text-muted"><fmt:message key="weight"/>:</span>
                         <span class="fw-bold fs-5">
                             <c:choose>
                                 <c:when test="${product.weight != null}">
                                     <fmt:formatNumber value="${product.weight}" pattern="#,##0.##"/> kg
                                 </c:when>
                                 <c:otherwise>
-                                    <span class="text-muted">Không xác định</span>
+                                    <span class="text-muted"><fmt:message key="unknown"/></span>
                                 </c:otherwise>
                             </c:choose>
                         </span>
@@ -207,13 +209,13 @@
             <div class="col-12 text-center">
                 <div class="btn-group btn-group-lg" role="group">
                     <a href="products?lang=${currentLang}" class="btn btn-secondary">
-                        <i class="fas fa-arrow-left me-2"></i>Quay lại danh sách
+                        <i class="fas fa-arrow-left me-2"></i><fmt:message key="backToList"/>
                     </a>
                     <a href="products?action=edit&id=${product.productId}" class="btn btn-warning">
-                        <i class="fas fa-edit me-2"></i>Chỉnh sửa sản phẩm
+                        <i class="fas fa-edit me-2"></i><fmt:message key="editProduct"/>
                     </a>
                     <button onclick="deleteProduct(${product.productId})" class="btn btn-danger">
-                        <i class="fas fa-trash me-2"></i>Xóa sản phẩm
+                        <i class="fas fa-trash me-2"></i><fmt:message key="deleteProduct"/>
                     </button>
                 </div>
             </div>

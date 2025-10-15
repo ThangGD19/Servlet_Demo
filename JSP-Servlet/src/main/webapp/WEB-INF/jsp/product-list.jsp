@@ -1,6 +1,8 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
+<fmt:setLocale value="${sessionScope.appLocale}" />
+<fmt:setBundle basename="i18n.messages" />
 <!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -62,13 +64,14 @@
                 <div class="d-flex justify-content-between align-items-center">
                     <div>
                         <h1 class="display-4 fw-bold text-primary">
-                            <i class="fas fa-boxes me-3"></i>Hệ thống sản phẩm đa ngôn ngữ
+						<a href="/JSP-Servlet" class="fas fa-boxes me-3"></a>
+                            <i></i><fmt:message key="product.list.title"/>
                         </h1>
-                        <p class="lead text-muted">Quản lý sản phẩm với hỗ trợ đa ngôn ngữ</p>
+                        <p class="lead text-muted"><fmt:message key="product.list.subtitle"/></p>
                     </div>
                     <div>
                         <a href="products?action=add" class="btn btn-success btn-lg">
-                            <i class="fas fa-plus me-2"></i>Thêm sản phẩm
+                            <i class="fas fa-plus me-2"></i><fmt:message key="product.add"/>
                         </a>
                     </div>
                 </div>
@@ -81,7 +84,7 @@
                 <div class="language-selector">
                     <div class="d-flex align-items-center">
                         <h5 class="text-white mb-0 me-3">
-                            <i class="fas fa-language me-2"></i>Chọn ngôn ngữ:
+                            <i class="fas fa-language me-2"></i><fmt:message key="language.select"/>
                         </h5>
                         <div class="btn-group" role="group">
                             <c:forEach var="lang" items="${languages}">
@@ -105,7 +108,7 @@
                             <i class="fas fa-box fa-2x me-3"></i>
                             <div>
                                 <h3 class="mb-0">${products.size()}</h3>
-                                <p class="mb-0">Tổng sản phẩm</p>
+                                <p class="mb-0"><fmt:message key="stats.totalProducts"/></p>
                             </div>
                         </div>
                     </div>
@@ -126,7 +129,7 @@
                                     </c:forEach>
                                     ${shippableCount}
                                 </h3>
-                                <p class="mb-0">Có thể giao hàng</p>
+                                <p class="mb-0"><fmt:message key="stats.shippable"/></p>
                             </div>
                         </div>
                     </div>
@@ -139,7 +142,7 @@
                             <i class="fas fa-globe fa-2x me-3"></i>
                             <div>
                                 <h3 class="mb-0">${languages.size()}</h3>
-                                <p class="mb-0">Ngôn ngữ hỗ trợ</p>
+                                <p class="mb-0"><fmt:message key="stats.supportedLanguages"/></p>
                             </div>
                         </div>
                     </div>
@@ -176,12 +179,12 @@
                             <div class="row text-center mb-3">
                                 <div class="col-6">
                                     <div class="border-end">
-                                        <h6 class="text-muted mb-1">ID Sản phẩm</h6>
+                                        <h6 class="text-muted mb-1"><fmt:message key="product.id"/></h6>
                                         <span class="fw-bold">#${product.productId}</span>
                                     </div>
                                 </div>
                                 <div class="col-6">
-                                    <h6 class="text-muted mb-1">Trọng lượng</h6>
+                                        <h6 class="text-muted mb-1"><fmt:message key="weight"/></h6>
                                     <span class="fw-bold">
                                         <c:choose>
                                             <c:when test="${product.weight != null}">
@@ -195,8 +198,8 @@
                             
                             <div class="text-center mb-3">
                                 <span class="price-tag">
-                                    <i class="fas fa-dollar-sign me-1"></i>
-                                    <fmt:formatNumber value="${product.price}" pattern="#,##0.00"/> VNĐ
+                                    <i></i>
+                                    <fmt:formatNumber value="${product.price}" pattern="#,##0.00"/> <fmt:message key="price.label"/>
                                 </span>
                             </div>
                         </div>
@@ -205,15 +208,15 @@
                             <div class="d-grid gap-2 d-md-block text-center">
                                 <a href="products?action=detail&id=${product.productId}&lang=${currentLang}" 
                                    class="btn btn-primary btn-sm">
-                                    <i class="fas fa-eye me-1"></i>Chi tiết
+                                    <i class="fas fa-eye me-1"></i><fmt:message key="product.detail"/>
                                 </a>
                                 <a href="products?action=edit&id=${product.productId}" 
                                    class="btn btn-warning btn-sm">
-                                    <i class="fas fa-edit me-1"></i>Sửa
+                                    <i class="fas fa-edit me-1"></i><fmt:message key="edit"/>
                                 </a>
                                 <button onclick="deleteProduct(${product.productId})" 
                                         class="btn btn-danger btn-sm">
-                                    <i class="fas fa-trash me-1"></i>Xóa
+                                    <i class="fas fa-trash me-1"></i><fmt:message key="delete"/>
                                 </button>
                             </div>
                         </div>
@@ -226,10 +229,10 @@
             <div class="row">
                 <div class="col-12 text-center py-5">
                     <i class="fas fa-box-open fa-5x text-muted mb-3"></i>
-                    <h3 class="text-muted">Không có sản phẩm nào</h3>
-                    <p class="text-muted">Hãy thêm sản phẩm đầu tiên của bạn!</p>
+                    <h3 class="text-muted"><fmt:message key="noProducts.title"/></h3>
+                    <p class="text-muted"><fmt:message key="noProducts.subtitle"/></p>
                     <a href="products?action=add" class="btn btn-primary btn-lg">
-                        <i class="fas fa-plus me-2"></i>Thêm sản phẩm đầu tiên
+                        <i class="fas fa-plus me-2"></i><fmt:message key="addFirstProduct"/>
                     </a>
                 </div>
             </div>
